@@ -1,0 +1,39 @@
+id: square_add_self_even_embedded_plan
+title: "n^2 + n is even (embedded plan)"
+claim: "For every natural number n, n^2 + n is even."
+domain: "Nat"
+variables:
+  n:
+    type: int
+    min: 0
+    max: 1000
+counterexample_check:
+  expression: "(n*n + n) % 2 == 0"
+lean:
+  project_dir: "lean"
+  theorem: "square_add_self_even"
+ai_plan:
+  mode: embedded
+  source: chatgpt
+  status: candidate
+  restated_claim: "For every n : Nat, n^2 + n is even."
+  definitions:
+    - "Even m means there exists k such that m = k + k."
+  edge_cases:
+    - "At n = 0, the expression is 0 and is even."
+  possible_counterexamples:
+    - "Check small natural numbers before attempting a universal proof."
+  proof_strategy: "Factor n^2 + n as n(n+1). One of two consecutive natural numbers is even, so their product has an even factor and is even."
+  auxiliary_lemmas:
+    - "n^2 + n = n(n+1)."
+    - "One of n and n+1 is even."
+    - "A product with an even factor is even."
+  suggested_lean_statement: |
+    theorem square_add_self_even (n : Nat) : Even (n * n + n) := by
+      omega
+  suggested_lean_proof: |
+    by
+      omega
+  confidence: "high"
+  unverified_notes:
+    - "The suggested omega proof is only a candidate until the Lean project builds."

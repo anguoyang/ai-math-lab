@@ -1,0 +1,14 @@
+id: square_add_self_even
+title: "n^2 + n is even"
+claim: "For every natural number n, n^2 + n is even."
+domain: "Nat"
+variables:
+  n:
+    type: int
+    min: 0
+    max: 1000
+counterexample_check:
+  expression: "(n*n + n) % 2 == 0"
+lean:
+  project_dir: "lean"
+  theorem: "square_add_self_even"

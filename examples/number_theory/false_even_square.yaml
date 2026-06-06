@@ -1,0 +1,11 @@
+id: false_even_square
+title: "Every square is even"
+claim: "For every natural number n, n^2 is even."
+domain: "Nat"
+variables:
+  n:
+    type: int
+    min: 0
+    max: 100
+counterexample_check:
+  expression: "(n*n) % 2 == 0"

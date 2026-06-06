@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Math Lab generated artifacts
+reports/*.md
+chat_prompts/*.md
+plans/*.md
+!reports/.gitkeep
+!chat_prompts/.gitkeep
+!plans/.gitkeep
